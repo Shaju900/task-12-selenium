@@ -1,0 +1,75 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.service import Service
+import time
+
+# Setting up ChromeDriver
+driver = webdriver.Chrome()
+
+# Navigate to GUVI site
+driver.get("https://www.guvi.in/")
+driver.maximize_window()
+time.sleep(10)
+
+# Locating element 'Courses' using text based XPATH
+courses = driver.find_element(By.XPATH, value="//a[text()='Courses']")
+print("Text: ", courses.text)
+
+# Locating the parent tag for the element 'Courses'
+parent_tag = driver.find_element(By.XPATH, value="//a[text()='Courses']/parent::*")
+print("Parent tag of Courses: ", parent_tag.tag_name)
+
+# Locating the first child of parent for the element 'Courses'
+first_child = driver.find_element(By.XPATH, value="//a[text()='Courses']/parent::*/child::*[1]")
+print("First child tag for the Courses=Parent: ", first_child.tag_name)
+
+# Locating the sibling details for the element 'Courses'
+sibling1 = driver.find_element(By.XPATH, value="//a[text()='Courses']/following-sibling::*[1]/div/p[@id='liveclasseslink']")
+sibling2 = driver.find_element(By.XPATH, value="//a[text()='Courses']/following-sibling::*[2]/div/p[@id='practiceslink']")
+print("Sibling for the element 'Courses':", sibling1.text)
+print("Sibling for the element 'Courses':", sibling2.text)
+
+# Locating the parent tag of the element with 'href' tag '/sign-in/' (Login)
+Parent_href = driver.find_element(By.XPATH, value="//a[@href='/register/']/parent::*")
+print("Parent of the element with href tag: ", Parent_href.tag_name)
+
+# Locating all the ancestor of highlighted elements
+# Used find_elements to locate multiple web elements
+# len() is used to return the number of elements in that list
+Element_courses = driver.find_elements(By.XPATH, value="//a[text()='Courses']/ancestor::*")
+print(f"Number of ancestor elements for 'Courses': {len(Element_courses)}")
+
+Element_LiveClass = driver.find_elements(By.XPATH, value="//div[@id='liveclasses']/ancestor::*")
+print(f"Number of ancestor elements for 'Live Class': {len(Element_LiveClass)}")
+
+Element_Practice = driver.find_elements(By.XPATH, value="//div[@id='practices']/ancestor::*")
+print(f"Number of ancestor elements for 'Practice': {len(Element_Practice)}")
+
+Element_Resources = driver.find_elements(By.XPATH, value="//div[@id='resources']/ancestor::*")
+print(f"Number of ancestor elements for 'Resources': {len(Element_Resources)}")
+
+Element_Products = driver.find_elements(By.XPATH, value="//div[@id='solutions']/ancestor::*")
+print(f"Number of ancestor elements for 'Product': {len(Element_Products)}")
+
+Element_Login = driver.find_elements(By.XPATH, value="/a[text()='Login']/ancestor::*")
+print(f"Number of ancestor elements for 'Login': {len(Element_Login)}")
+
+Element_Signup = driver.find_elements(By.XPATH, value="//a[text()='Sign up']/ancestor::*")
+print(f"Number of ancestor elements for 'Sign up': {len(Element_Signup)}")
+
+# Locating all the siblings of the element 'Courses'
+following_sib_Courses = driver.find_elements(By.XPATH, value="//a[@class='⭐️rwl3jt-0 my-2 cursor-pointer ml-2 mr-6 text-base font-normal text-gray-500 text-nowrap']/following-sibling::*")
+if following_sib_Courses:
+    print("Following siblings of Courses found:")
+    for el in following_sib_Courses:
+        print(el.text.strip())
+
+# Locating all the Preceding siblings of the element 'Login'
+preceding_sibling = driver.find_elements(By.XPATH, value="//div[@class='⭐️rwl3jt-0 group relative cursor-pointer mr-6 text-gray-500 hover:text-black'][3]/preceding-sibling::*")
+if preceding_sibling:
+    print("Preceding siblings for the element Login:")
+    for el in preceding_sibling:
+        print(el.text.strip())
+
+# Close the browser
+driver.quit()
